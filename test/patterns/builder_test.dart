@@ -1,7 +1,7 @@
-import 'package:fixit/models/photo_attachment.dart';
-import 'package:fixit/models/ticket_enums.dart';
-import 'package:fixit/patterns/builder/standard_ticket_builder.dart';
-import 'package:fixit/patterns/builder/ticket_build_director.dart';
+import 'package:fixit/model/photo_attachment.dart';
+import 'package:fixit/model/ticket_enums.dart';
+import 'package:fixit/patterns/creational/builder/standard_ticket_builder.dart';
+import 'package:fixit/patterns/creational/builder/ticket_build_director.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

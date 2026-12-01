@@ -1,6 +1,6 @@
-import 'package:fixit/models/fixit_event.dart';
-import 'package:fixit/models/fixit_event_bus.dart';
-import 'package:fixit/models/user_account.dart';
+import 'package:fixit/model/fixit_event.dart';
+import 'package:fixit/model/fixit_event_bus.dart';
+import 'package:fixit/model/user_account.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

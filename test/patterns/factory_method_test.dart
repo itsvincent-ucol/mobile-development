@@ -1,6 +1,6 @@
-import 'package:fixit/patterns/factory_method/concrete_notification_creators.dart';
-import 'package:fixit/patterns/factory_method/concrete_notifications.dart';
-import 'package:fixit/patterns/factory_method/notification_payload.dart';
+import 'package:fixit/patterns/creational/factory_method/concrete_notification_creators.dart';
+import 'package:fixit/patterns/creational/factory_method/concrete_notifications.dart';
+import 'package:fixit/patterns/creational/factory_method/notification_payload.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -1,0 +1,46 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../data/response/status.dart';
+import '../../model/diagnosis_guide.dart';
+import '../../model/it_ticket.dart';
+import '../../model/photo_attachment.dart';
+import '../../model/ticket_enums.dart';
+import '../../model/user_account.dart';
+import '../../patterns/creational/abstract_factory/fixit_ui_factory.dart';
+import '../../patterns/creational/factory_method/fixit_notification.dart';
+import '../../patterns/creational/prototype/ticket_template.dart';
+import '../../patterns/structural/composite/device_asset_leaf.dart';
+import '../../repository/ai_diagnosis_repository.dart';
+import '../../repository/asset_repository.dart';
+import '../../repository/auth_repository.dart';
+import '../../repository/notification_repository.dart';
+import '../../repository/template_repository.dart';
+import '../../repository/ticket_repository.dart';
+import '../../shared/shared.dart';
+import '../../state_machine/login_state_machine.dart';
+import '../../state_machine/ticket_fetch_state_machine.dart';
+import '../../viewmodel/account_viewmodel.dart';
+import '../../viewmodel/ai_diagnosis_viewmodel.dart';
+import '../../viewmodel/app_viewmodel.dart';
+import '../../viewmodel/asset_hierarchy_viewmodel.dart';
+import '../../viewmodel/home_viewmodel.dart';
+import '../../viewmodel/login_viewmodel.dart';
+import '../../viewmodel/notifications_viewmodel.dart';
+import '../../viewmodel/report_ticket_viewmodel.dart';
+import '../../viewmodel/template_catalog_viewmodel.dart';
+import '../../viewmodel/ticket_detail_viewmodel.dart';
+import '../widgets/widgets.dart';
+
+part 'account_page.dart';
+part 'ai_diagnosis_page.dart';
+part 'asset_hierarchy_page.dart';
+part 'fixit_app.dart';
+part 'home_page.dart';
+part 'login_page.dart';
+part 'notifications_page.dart';
+part 'report_ticket_page.dart';
+part 'template_catalog_page.dart';
+part 'ticket_detail_page.dart';

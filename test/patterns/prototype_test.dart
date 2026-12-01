@@ -1,6 +1,6 @@
-import 'package:fixit/models/ticket_enums.dart';
-import 'package:fixit/patterns/prototype/ticket_template.dart';
-import 'package:fixit/patterns/prototype/ticket_template_registry.dart';
+import 'package:fixit/model/ticket_enums.dart';
+import 'package:fixit/patterns/creational/prototype/ticket_template.dart';
+import 'package:fixit/patterns/creational/prototype/ticket_template_registry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

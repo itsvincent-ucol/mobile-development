@@ -1,6 +1,6 @@
-import 'package:fixit/models/ticket_enums.dart';
-import 'package:fixit/patterns/abstract_factory/dark_ui_factory.dart';
-import 'package:fixit/patterns/abstract_factory/light_ui_factory.dart';
+import 'package:fixit/model/ticket_enums.dart';
+import 'package:fixit/patterns/creational/abstract_factory/dark_ui_factory.dart';
+import 'package:fixit/patterns/creational/abstract_factory/light_ui_factory.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

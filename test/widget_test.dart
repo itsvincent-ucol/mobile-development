@@ -1,6 +1,6 @@
-import 'package:fixit/main.dart';
-import 'package:fixit/models/user_account.dart';
-import 'package:fixit/patterns/singleton/session_manager.dart';
+import 'package:fixit/model/user_account.dart';
+import 'package:fixit/patterns/creational/singleton/session_manager.dart';
+import 'package:fixit/view/pages/pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -86,6 +86,7 @@ void main() {
       (WidgetTester tester) async {
     FixItSessionManager().resetToDefaults(startLoggedIn: true);
     await tester.pumpWidget(const FixItApp());
+    await tester.pumpAndSettle();
 
     expect(find.text('FixIT Support'), findsOneWidget);
     expect(find.text('Antrean Live (3)'), findsOneWidget);

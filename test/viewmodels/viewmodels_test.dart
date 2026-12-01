@@ -1,12 +1,12 @@
-import 'package:fixit/models/ticket_enums.dart';
-import 'package:fixit/models/user_account.dart';
-import 'package:fixit/patterns/singleton/session_manager.dart';
-import 'package:fixit/viewmodels/account_viewmodel.dart';
-import 'package:fixit/viewmodels/app_viewmodel.dart';
-import 'package:fixit/viewmodels/home_viewmodel.dart';
-import 'package:fixit/viewmodels/login_viewmodel.dart';
-import 'package:fixit/viewmodels/report_ticket_viewmodel.dart';
-import 'package:fixit/viewmodels/ticket_detail_viewmodel.dart';
+import 'package:fixit/model/ticket_enums.dart';
+import 'package:fixit/model/user_account.dart';
+import 'package:fixit/patterns/creational/singleton/session_manager.dart';
+import 'package:fixit/viewmodel/account_viewmodel.dart';
+import 'package:fixit/viewmodel/app_viewmodel.dart';
+import 'package:fixit/viewmodel/home_viewmodel.dart';
+import 'package:fixit/viewmodel/login_viewmodel.dart';
+import 'package:fixit/viewmodel/report_ticket_viewmodel.dart';
+import 'package:fixit/viewmodel/ticket_detail_viewmodel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -23,7 +23,7 @@ void main() {
     expect(appVm.isLoggedIn, isFalse);
 
     loginVm.selectRole(UserRole.admin);
-    loginVm.login('luwis.ict@sekolah.sch.id');
+    await loginVm.login('luwis.ict@sekolah.sch.id');
     await Future<void>.delayed(Duration.zero);
 
     expect(appVm.isLoggedIn, isTrue);
@@ -44,6 +44,7 @@ void main() {
     FixItSessionManager().resetToDefaults(startLoggedIn: true);
     final homeVm = HomeViewModel();
     final reportVm = ReportTicketViewModel();
+    await Future<void>.delayed(Duration.zero);
 
     final initialCount = homeVm.allTickets.length;
     reportVm.selectUrgency(TicketUrgency.high);
@@ -74,7 +75,7 @@ void main() {
 
     final loginVm = LoginViewModel();
     loginVm.selectRole(UserRole.admin);
-    loginVm.login('luwis.ict@sekolah.sch.id');
+    await loginVm.login('luwis.ict@sekolah.sch.id');
 
     final adminDetailVm = TicketDetailViewModel(ticketId: 'FIX-101');
     expect(adminDetailVm.canManageTicket, isTrue);
