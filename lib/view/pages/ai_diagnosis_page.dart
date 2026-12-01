@@ -3,17 +3,13 @@ part of 'pages.dart';
 class AiDiagnosisPage extends StatelessWidget {
   final FixItUiFactory uiFactory;
 
-  const AiDiagnosisPage({
-    super.key,
-    required this.uiFactory,
-  });
+  const AiDiagnosisPage({super.key, required this.uiFactory});
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (ctx) => AiDiagnosisViewModel(
-        repository: ctx.read<AiDiagnosisRepository>(),
-      ),
+      create: (ctx) =>
+          AiDiagnosisViewModel(repository: ctx.read<AiDiagnosisRepository>()),
       child: _AiDiagnosisView(uiFactory: uiFactory),
     );
   }
@@ -49,9 +45,7 @@ class _AiDiagnosisViewState extends State<_AiDiagnosisView> {
     await viewModel.analyzeText(_symptomController.text);
   }
 
-  Future<void> _openCameraForAiDiagnosis(
-    AiDiagnosisViewModel viewModel,
-  ) async {
+  Future<void> _openCameraForAiDiagnosis(AiDiagnosisViewModel viewModel) async {
     final selectedPreset = await showModalBottomSheet<PhotoDiagnosisPreset>(
       context: context,
       isScrollControlled: true,
@@ -134,9 +128,7 @@ class _AiDiagnosisViewState extends State<_AiDiagnosisView> {
         final status = viewModel.diagnosisResponse.status;
 
         return Scaffold(
-          appBar: AppBar(
-            title: const Text('AI Smart Diagnosis'),
-          ),
+          appBar: AppBar(title: const Text('AI Smart Diagnosis')),
           body: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -144,8 +136,7 @@ class _AiDiagnosisViewState extends State<_AiDiagnosisView> {
               children: [
                 widget.uiFactory.createAlertBanner(
                   title: 'Pertolongan Pertama Kendala IT',
-                  message:
-                      'Ketik keluhan, pilih kendala umum, atau foto perangkat langsung untuk panduan langkah demi langkah < 3 detik.',
+                  message: 'Ketik keluhan, pilih kendala umum, atau foto perangkat langsung untuk panduan langkah demi langkah < 3 detik.',
                   icon: Icons.smart_toy_outlined,
                   isUrgent: false,
                 ),
@@ -180,9 +171,8 @@ class _AiDiagnosisViewState extends State<_AiDiagnosisView> {
                 const SizedBox(height: 14),
                 Text(
                   'Opsi Kendala Umum',
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: Theme.of(context).textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
@@ -206,8 +196,7 @@ class _AiDiagnosisViewState extends State<_AiDiagnosisView> {
                         maxLines: 3,
                         decoration: const InputDecoration(
                           labelText: 'Keluhan Teknis',
-                          hintText:
-                              'Contoh: Proyektor kelas 10-A layarnya gelap dan No Signal',
+                          hintText: 'Contoh: Proyektor kelas 10-A layarnya gelap dan No Signal',
                           prefixIcon: Icon(Icons.chat_bubble_outline),
                           border: OutlineInputBorder(),
                         ),
@@ -238,7 +227,8 @@ class _AiDiagnosisViewState extends State<_AiDiagnosisView> {
                   const SizedBox(height: 16),
                   widget.uiFactory.createAlertBanner(
                     title: 'Analisis Gagal',
-                    message: viewModel.diagnosisResponse.message ??
+                    message:
+                        viewModel.diagnosisResponse.message ??
                         'Terjadi kendala saat menganalisis keluhan.',
                     icon: Icons.error_outline,
                     isUrgent: true,

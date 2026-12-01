@@ -13,7 +13,32 @@ Project ini menerapkan pola arsitektur **MVVM (Model-View-ViewModel)** agar tamp
 - **View (`lib/view/pages/`, `lib/view/widgets/`)**
   Berisi seluruh halaman dan komponen UI Flutter. Setiap halaman terhubung ke `MultiProvider` dan mendengarkan perubahan state dari ViewModel menggunakan widget `Consumer` dari package `provider`.
 
-Selain MVVM, aplikasi ini juga menerapkan Design Pattern (Creational: Singleton, Factory Method, Abstract Factory, Builder, Prototype; Structural: Adapter, Decorator, Composite; Behavioral: Observer, Strategy, Command) serta Finite State Machine pada alur login, pengambilan tiket, unggah foto, dan siklus status tiket.
+Selain MVVM, aplikasi ini juga menerapkan beberapa Design Pattern dan Finite State Machine yang disesuaikan dengan masalah nyata pada alur kerja FixIT.
+
+## Alasan Pemilihan Pattern (Rationale)
+
+Setiap pattern dipilih berdasarkan kendala nyata yang muncul pada fitur FixIT, bukan sekadar menambahkan banyak class:
+
+- **MVVM + Provider (`ChangeNotifier` & `Consumer`)**
+  Aplikasi punya banyak layar yang memakai data tiket dan notifikasi yang sama. MVVM dipilih supaya tampilan UI terpisah dari logika bisnis dan pengelolaan CRUD di Repository. Dengan `ChangeNotifier` dan `Consumer`, perubahan data langsung memperbarui UI secara otomatis tanpa perlu menumpuk `setState` di banyak widget.
+- **Creational Patterns**
+  - **Singleton (`FixItSessionManager`)**: Sesi akun yang sedang login, daftar tiket, dan antrean notifikasi harus konsisten di seluruh halaman, sehingga cukup ada satu instance pusat yang diakses bersama.
+  - **Factory Method (`NotificationCreator`)**: Notifikasi FixIT punya beberapa jenis dengan prioritas berbeda (darurat High Urgency, pengingat SLA, dan pembaruan status). Factory Method memisahkan pembuatan tiap jenis notifikasi agar mudah ditambah tanpa mengubah kode pemanggil.
+  - **Abstract Factory (`FixItUiFactory`)**: Aplikasi menyediakan mode tema terang dan gelap yang harus seragam pada warna tema, badge status, kartu ringkasan, dan banner peringatan. Abstract Factory memastikan seluruh komponen UI berasal dari satu keluarga tema yang konsisten.
+  - **Builder (`StandardTicketBuilder` & `TicketBuildDirector`)**: Objek `ItTicket` memiliki banyak atribut opsional (foto kerusakan maksimal 3, ringkasan AI, kode aset, catatan teknisi) dan perhitungan tenggat SLA. Builder dipilih agar pembuatan tiket dilakukan bertahap dan tervalidasi tanpa constructor yang terlalu panjang.
+  - **Prototype (`TicketTemplate` & `TicketTemplateRegistry`)**: Gangguan seperti proyektor *No Signal* atau printer *paper jam* sering terjadi berulang. Prototype memudahkan proses duplikasi template laporan beserta daftar checklist-nya secara independen tanpa mengubah template asli.
+- **Structural Patterns**
+  - **Adapter (`GeminiResponseAdapter` & `TicketDtoAdapter`)**: Format JSON dari layanan luar seperti Google Gemini API dan REST API berbeda dengan struktur model domain di FixIT. Adapter dipakai sebagai penerjemah agar kode aplikasi tetap bergantung pada model internalnya sendiri.
+  - **Decorator (`LoggingApiDecorator`, `CachingApiDecorator`, `AuthApiDecorator`, `CachingTicketRepositoryDecorator`)**: Kebutuhan seperti pencatatan log, caching data untuk teknisi yang mobile, dan penambahan token bisa ditumpuk secara fleksibel tanpa membuat banyak subclass baru pada `NetworkApiService` maupun `TicketRepository`.
+  - **Composite (`IctAssetComponent`, `LocationGroupNode`, `DeviceAssetLeaf`)**: Perangkat ICT sekolah tersusun bertingkat dari kampus, lantai, ruangan, hingga tiap perangkat. Composite memungkinkan perhitungan total perangkat dan tiket aktif dilakukan secara seragam baik pada level satu alat maupun satu lantai atau gedung.
+- **Behavioral Patterns**
+  - **Observer (`TicketSubject`, `FixItEventBus`, `ChangeNotifier`)**: Saat tiket dibuat atau statusnya berubah, beberapa bagian aplikasi (dashboard metrik, badge notifikasi, dan detail tiket) perlu ikut ter-update bersamaan tanpa saling terikat langsung. Seluruh subscription juga dibatalkan di `dispose()` agar tidak terjadi *memory leak*.
+  - **Strategy (`TicketSortStrategy` & `DiagnosisStrategy`)**: Pengurutan antrean tiket (prioritas SLA, terbaru, rute lokasi) dan metode diagnosis AI (aturan lokal offline vs Gemini API) dapat diganti langsung saat aplikasi berjalan tanpa menumpuk percabangan `if-else`.
+  - **Command (`TicketCommandInvoker` & Concrete Commands)**: Aksi seperti menambah atau menghapus foto, mengubah urgensi, mencentang langkah diagnosis, serta menghapus tiket dibungkus menjadi objek command agar mendukung fitur **Undo / Redo** dan pencatatan riwayat aksi.
+- **Finite State Machine (`Login`, `TicketFetch`, `PhotoUpload`, `TicketLifecycle`)**
+  Mengatur alur status memakai banyak variabel boolean seperti `isLoading`, `isError`, dan `isSuccess` rawan menghasilkan kondisi yang bertabrakan. State Machine dengan `sealed class` dan fungsi `reduce()` memastikan hanya satu state yang aktif pada satu waktu, mencegah klik ganda saat login, mewajibkan bukti foto sebelum tiket berstatus `Resolved`, serta memisahkan efek sekali jalan (*one-shot effect*) dari state UI.
+
+Secara *trade-off*, pemakaian pattern-pattern ini memang menambah jumlah file di project, tetapi strukturnya menjadi jauh lebih teratur, mudah diuji lewat unit test, dan siap dikembangkan saat nanti terhubung penuh ke Firebase maupun Gemini API.
 
 ## Cara Menjalankan Aplikasi
 
